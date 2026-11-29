@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>肤序诊 · 对话式术后随访与术前避坑</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+:root{
+  --ink:#1d2629; --ink-2:#3c4a4e; --muted:#78878a;
+  --line:#e4e7e3; --line-2:#eef0ec;
+  --bg:#f6f7f4; --card:#ffffff;
+  --accent:#3f6b5e; --accent-soft:#eaf1ed; --accent-ink:#2c5749;
+  --danger-bg:#fbebe6; --danger-ink:#9e4630; --danger-line:#e0a998;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;}
+body{
+  background:var(--bg); color:var(--ink); line-height:1.7;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column; height:100dvh; overflow:hidden;
+}
+
+/* header */
+header{border-bottom:1px solid var(--line);background:#fff;flex:0 0 auto;}
+.hd{max-width:820px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:11px;}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-family:"Noto Serif SC",serif;flex:0 0 auto;}
+.brand{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18px;letter-spacing:2px;}
+.slogan{font-size:12px;color:var(--muted);letter-spacing:.5px;border-left:1px solid var(--line);padding-left:11px;}
+.hd-note{margin-left:auto;font-size:11.5px;color:var(--muted);}
+
+/* chat */
+.chat{flex:1 1 auto;overflow-y:auto;scroll-behavior:smooth;}
+.chat-inner{max-width:820px;margin:0 auto;padding:22px 20px 8px;}
+
+.row{display:flex;margin-bottom:16px;}
+.row.me{justify-content:flex-end;}
+.bubble{
+  max-width:82%;border-radius:14px;padding:12px 15px;font-size:13.5px;line-height:1.8;
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  box-shadow:0 1px 2px rgba(29,38,41,.03);
+}
+.row.me .bubble{background:var(--accent-soft);border-color:#cfe0d7;color:var(--accent-ink);}
+.bubble .em{color:var(--accent);font-weight:500;}
+.bubble ul{margin:6px 0 0;padding-left:17px;}
+.bubble li{margin:2px 0;}
+.typing{display:inline-flex;gap:4px;align-items:center;height:20px;}
+.typing i{width:5px;height:5px;border-radius:50%;background:#b7c2bf;display:block;animation:blink 1.1s infinite;}
+.typing i:nth-child(2){animation-delay:.2s;} .typing i:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+/* result */
+.res{max-width:100%;width:100%;}
+.res-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.res-head .rt{font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;letter-spacing:1px;color:var(--ink);}
+.tag{font-size:11px;background:#f1f2ee;border-radius:5px;padding:2px 7px;color:var(--ink-2);}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin-bottom:10px;}
+.card-head{display:flex;align-items:baseline;gap:9px;margin-bottom:2px;}
+.idx{font-size:10.5px;color:var(--muted);letter-spacing:1px;}
+.card h3{margin:0;font-size:13.5px;font-family:"Noto Serif SC",serif;letter-spacing:.5px;}
+.badge{font-size:11px;border-radius:5px;padding:2px 8px;margin-left:auto;white-space:nowrap;}
+.b-normal{background:#e9f1ec;color:#2f5a4d;}
+.b-barrier{background:#fbf1e0;color:#87591c;}
+.b-offline{background:#fbeae4;color:#9e4a30;}
+.desc{font-size:12.8px;color:var(--ink-2);margin:6px 0 0;line-height:1.85;}
+.card ul{margin:8px 0 0;padding-left:16px;}
+.card li{font-size:12.6px;color:var(--ink-2);line-height:1.8;margin:3px 0;}
+.card li b{font-weight:500;color:var(--ink);}
+.sub{font-size:11px;color:var(--muted);margin-top:9px;padding-top:8px;border-top:1px dashed var(--line-2);}
+.seq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 2px;}
+.seq .step{font-size:11.5px;background:#f1f4f1;border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2);}
+.seq .arw{color:#a9b6b1;font-size:11px;}
+.disclaimer{margin-top:8px;border:1px solid var(--line);background:#fafbf9;border-radius:11px;padding:12px 14px;font-size:11.5px;color:var(--muted);line-height:1.75;}
+.disclaimer b{color:var(--ink-2);font-weight:500;}
+
+.alert{border:1px solid var(--danger-line);background:var(--danger-bg);border-radius:14px;padding:17px 17px 15px;}
+.alert-top{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.alert-icon{width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--danger-line);color:var(--danger-ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto;}
+.alert h2{margin:0;font-size:14.5px;font-family:"Noto Serif SC",serif;color:#8d3c26;letter-spacing:.4px;}
+.alert .lead{font-size:12.6px;color:#7d3a28;margin:0 0 11px;line-height:1.8;}
+.a-block{background:#fff;border-radius:10px;padding:12px 14px;margin-top:8px;border:1px solid #f0d9d0;}
+.a-block h4{font-size:12px;font-weight:700;color:#8d3c26;margin:0 0 5px;letter-spacing:.3px;}
+.a-block ul{margin:0;padding-left:16px;}
+.a-block li{font-size:12.3px;color:var(--ink-2);margin:2px 0;line-height:1.75;}
+.hit-list{display:flex;flex-wrap:wrap;gap:5px;}
+.hit{font-size:11px;background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger-ink);border-radius:5px;padding:2px 7px;}
+
+/* composer */
+.composer{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);}
+.composer-in{max-width:820px;margin:0 auto;padding:10px 20px 14px;}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;}
+.sugg button{border:1px solid var(--line);background:#fdfdfc;border-radius:7px;padding:5px 10px;font-size:11.5px;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.15s;}
+.sugg button:hover{border-color:#b8cfc5;background:var(--accent-soft);color:var(--accent-ink);}
+.inputrow{display:flex;gap:9px;align-items:flex-end;}
+textarea#ta{
+  flex:1;resize:none;border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+  font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);background:#fdfdfc;
+  min-height:44px;max-height:120px;outline:none;
+}
+textarea#ta:focus{border-color:#b8cfc5;background:#fff;}
+#send{
+  flex:0 0 auto;width:64px;height:44px;border:none;border-radius:11px;background:var(--accent);
+  color:#fff;font-family:inherit;font-size:13.5px;letter-spacing:1px;cursor:pointer;
+}
+#send:hover{background:#35594e;}
+.hintline{font-size:10.8px;color:#9aa5a2;margin-top:7px;text-align:center;}
+@media (max-width:620px){
+  .hd-note{display:none;} .slogan{font-size:11px;} .chat-inner{padding:16px 14px 6px;} .composer-in{padding:8px 14px 12px;}
+  .bubble{max-width:90%;font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="logo">肤</div>
+    <div class="brand">肤序诊</div>
+    <div class="slogan">对话式术后随访 · 术前避坑</div>
+    <div class="hd-note">不构成医疗诊断</div>
+  </div>
+</header>
+
+<div class="chat" id="chat"><div class="chat-inner" id="chatInner"></div></div>
+
+<div class="composer">
+  <div class="composer-in">
+    <div class="sugg" id="sugg"></div>
+    <div class="inputrow">
+      <textarea id="ta" rows="1" placeholder="用一句话说清楚就行，比如：做完光子第三天，脸红有点痒，今天更红了"></textarea>
+      <button id="send">发送</button>
+    </div>
+    <div class="hintline">结果仅作护理参考，不替代线下医生面诊 · 信息只在本页处理，不上传</div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CORE：知识库 / 解析 / 判定（无 DOM 依赖）
+   ========================================================= */
+const STAGES = [
+  {id:'pre', label:'术前规划',       day:null},
+  {id:'d1',  label:'术后 24 小时内', day:1},
+  {id:'d3',  label:'术后第 2–3 天',  day:3},
+  {id:'d7',  label:'术后第 4–7 天',  day:7},
+  {id:'d14', label:'术后第 8–14 天', day:14},
+  {id:'d30', label:'术后 15 天以上', day:30}
+];
+
+const PROCS = {
+  ipl:    {label:'光子嫩肤 / 强脉冲光', type:'energy'},
+  abl:    {label:'剥脱性点阵激光',     type:'laser_abl'},
+  nonabl: {label:'非剥脱激光 / 皮秒',  type:'laser_non'},
+  needle: {label:'微针 / 滚针',        type:'injured'},
+  boost:  {label:'水光针 / 中胚层',    type:'injured'},
+  peel:   {label:'果酸 / 水杨酸焕肤',  type:'peel'},
+  rf:     {label:'热玛吉 / 超声炮',    type:'energy'},
+  clean:  {label:'小气泡 / 深层清洁',  type:'care'},
+  none:   {label:'暂未做项目',         type:'none'}
+};
+
+const ACTIVES = {
+  retinol: {label:'维A醇 / 视黄醇',        type:'active'},
+  vc:      {label:'高浓度 VC',             type:'active'},
+  whiten:  {label:'美白猛药 / 氢醌',       type:'active'},
+  aha:     {label:'果酸（AHA）',           type:'acid'},
+  bha:     {label:'水杨酸（BHA）',         type:'acid'},
+  scrub:   {label:'去角质 / 磨砂 / 清洁面膜', type:'exfoliate'},
+  niacin:  {label:'烟酰胺',                type:'mild'},
+  growth:  {label:'修复精华 / 生长因子',   type:'repair'},
+  dress:   {label:'医用敷料 / 修复面膜',   type:'repair'},
+  oint:    {label:'抗生素软膏（遵医嘱）',  type:'repair'},
+  basic:   {label:'基础清洁保湿防晒',      type:'basic'},
+  none2:   {label:'未使用功效产品',        type:'none'}
+};
+
+const SYMS = {
+  redness: {label:'泛红',        w:1.0, exp:['d1','d3','d7','d14']},
+  warmth:  {label:'灼热感',      w:1.0, exp:['d1','d3']},
+  tight:   {label:'紧绷 / 干燥', w:1.0, exp:['d1','d3','d7']},
+  flake:   {label:'脱皮 / 起屑', w:1.0, exp:['d3','d7','d14']},
+  itch:    {label:'微痒',        w:0.8, exp:['d3','d7','d14']},
+  sting:   {label:'刺痛',        w:2.0, exp:['d1','d3']},
+  swell:   {label:'轻度肿胀',    w:1.0, exp:['d1','d3']},
+  bruise:  {label:'淤青',        w:0.5, exp:['d1','d3','d7']},
+  crust:   {label:'结痂',        w:0.6, exp:['d1','d3','d7']},
+  dark:    {label:'色沉 / 变深', w:0.8, exp:['d14','d30']},
+  acne:    {label:'爆痘 / 闭口', w:0.6, exp:['d7','d14','d30']},
+  papule:  {label:'丘疹 / 小疙瘩', w:0.8, exp:['d14','d30']}
+};
+
+const REDS = {
+  pain:    '剧烈疼痛 / 疼痛持续加重',
+  pus:     '化脓 / 黄色分泌物',
+  oozing:  '明显渗液 / 流水',
+  fever:   '发热',
+  blister: '大面积水疱',
+  eye:     '眼周严重红肿、影响视力',
+  bleed:   '破溃 / 出血不止'
+};
+
+const TRENDS = {
+  worse3: {label:'明显加重', score:3.0},
+  worse1: {label:'略有加重', score:1.5},
+  stable: {label:'基本稳定', score:0.3},
+  better: {label:'正在缓解', score:-1.5}
+};
+
+/* ---------- 时间表达 → 术后天数 ---------- */
+const CN_NUM = {'零':0,'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10};
+function cn2num(s){
+  s = String(s).replace(/\s/g,'');
+  if(/^\d+$/.test(s)) return parseInt(s,10);
+  if(s === '十') return 10;
+  if(s.length === 1) return CN_NUM[s] ?? NaN;
+  if(s.startsWith('十')) return 10 + (CN_NUM[s[1]] ?? 0);
+  if(s.includes('十')) { const p = s.split('十'); return (CN_NUM[p[0]] ?? 0)*10 + (p[1] ? (CN_NUM[p[1]] ?? 0) : 0); }
+  return NaN;
+}
+
+function parseDays(text){
+  // 术前
+  if(/术前|还没做|(准备|打算|计划|想|预约|下周|过几天|隔几天)[^，。]{0,8}(做|打|刷|安排|排)/.test(text)) return {pre:true};
+  // 月
+  let m = text.match(/(\d+|[一二两三四五六七八九十]+)\s*个?月/);
+  if(m){ const n = cn2num(m[1]); if(!isNaN(n)) return {days: Math.max(n*30, 31)}; }
+  // 周
+  m = text.match(/(\d+|[一二两三四五六七八九十]+)\s*个?周|半个月|半月/);
+  if(m){
+    if(/半个月|半月/.test(text)) return {days:14};
+    const n = cn2num(m[1]);
+    if(!isNaN(n)) return {days: n*7};
+  }
+  // 天
+  m = text.match(/(?:第|术后|做完|做完后|已经|过了)\s*(\d+|[一二两三四五六七八九十]+)\s*天/) ||
+      text.match(/(\d+|[一二两三四五六七八九十]+)\s*天(?:前|了)?/);
+  if(m){ const n = cn2num(m[1]); if(!isNaN(n)) return {days: Math.max(n,1)}; }
+  // 口语
+  if(/刚刚|刚做完|刚做|今天刚|今天做|今天打|今天刷|几小时|几十分钟|这会儿/.test(text)) return {days:1};
+  if(/当天/.test(text) && /(做|打|刷)/.test(text)) return {days:1};
+  if(/昨天[^，。]{0,4}(做|打|刷|去)|(做完|做了)[^，。]{0,3}昨天/.test(text)) return {days:2};
+  if(/前天[^，。]{0,4}(做|打|刷|去)/.test(text)) return {days:3};
+  if(/第二天|第三天/.test(text) && /(做|打|刷|术后)/.test(text)) return {days:/第三天/.test(text) ? 3 : 2};
+  if(/上周|一周|七天/.test(text)) return {days:7};
+  if(/两周|十四天/.test(text)) return {days:14};
+  if(/一个月|30天|一个多月/.test(text)) return {days:31};
+  return null;
+}
+function stageFromDays(days){
+  if(days <= 1) return 'd1';
+  if(days <= 3) return 'd3';
+  if(days <= 7) return 'd7';
+  if(days <= 14) return 'd14';
+  return 'd30';
+}
+
+/* ---------- 关键词规则 ---------- */
+function negAt(text, idx){
+  // 只看紧邻的否定词，避免"受不了…"这类距离较远的"不"被误判为否定
+  const pre = text.slice(Math.max(0, idx-4), idx);
+  return /(没有|没|无|不是|未|别|不)(怎么|太|再|会|要|觉得)?$/.test(pre);
+}
+function scan(text, rules){
+  const pos = [], neg = [];
+  rules.forEach(r=>{
+    const m = text.match(r.re);
+    if(!m) return;
+    if(r.id === 'stage' || r.id === 'trend'){ pos.push(r.id); return; }
+    (negAt(text, m.index) ? neg : pos).push(r.id);
+  });
+  return {pos, neg};
+}
+
+const RULE_PROC = [
+  {id:'ipl',   re:/光子|强脉冲|彩光|OPT|IPL|M22/i},
+  {id:'abl',   re:/剥脱性|剥脱点阵|点阵激光|点阵|二氧化碳|CO2|CO₂/i},
+  {id:'nonabl',re:/非剥脱|皮秒|超皮秒|调Q|调q|白瓷娃娃|净肤激光/},
+  {id:'needle',re:/微针|滚针|黄金微针/},
+  {id:'boost', re:/水光|中胚层|婴儿针/},
+  {id:'peel',  re:/焕肤|刷[^，。]{0,2}酸|果酸焕肤|水杨酸焕肤/},
+  {id:'rf',    re:/热玛吉|超声炮|热拉提|射频|超声刀/},
+  {id:'clean', re:/小气泡|海菲秀|清洁毛孔/}
+];
+
+const RULE_ACTIVE = [
+  {id:'retinol',re:/维\s*A醇|维A|视黄醇|A醇|A酸|早C晚A|早c晚a|视黄醛/i},
+  {id:'vc',     re:/高浓度\s*VC|高浓度维C|左旋C|VC精华|维C精华/i},
+  {id:'whiten', re:/美白|氢醌|377|熊果苷|传明酸|淡斑|祛斑/},
+  {id:'aha',    re:/果酸|AHA|杏仁酸|甘醇酸|乳酸/i},
+  {id:'bha',    re:/水杨酸|BHA|辛酰水杨酸/i},
+  {id:'scrub',  re:/去角质|磨砂|清洁面膜|泥膜|洁面仪|撕拉|磨砂膏/},
+  {id:'niacin', re:/烟酰胺|B3/},
+  {id:'growth', re:/修复精华|生长因子|EGF|表皮生长因子|B5|泛醇|神经酰胺|积雪草/},
+  {id:'dress',  re:/医用敷料|修复面膜|面膜|敷料/},
+  {id:'oint',   re:/抗生素软膏|百多邦|夫西地酸|红霉素软膏|莫匹罗星/},
+  {id:'basic',  re:/洗面奶|洁面|面霜|保湿霜|只涂防晒|基础护肤/}
+];
+
+const RULE_SYM = [
+  {id:'redness',re:/泛红|发红|红红的|很红|有点红|红斑|红/},
+  {id:'warmth', re:/灼热|发烫|火辣|烫/},
+  {id:'tight',  re:/紧绷|干燥|很干|有点干|缺水|干得/},
+  {id:'flake',  re:/脱皮|起皮|掉皮|脱屑|起屑|皮屑/},
+  {id:'itch',   re:/痒|瘙痒/},
+  {id:'sting',  re:/刺痛|刺疼|蛰/},
+  {id:'swell',  re:/水肿|肿了|有点肿|肿胀/},
+  {id:'bruise', re:/淤青|发青|青紫/},
+  {id:'crust',  re:/结痂|痂|结疤/},
+  {id:'dark',   re:/色沉|变黑|反黑|颜色变深|变深|色素/},
+  {id:'acne',   re:/爆痘|长痘|闭口|痘痘|粉刺/},
+  {id:'papule', re:/丘疹|小疙瘩|颗粒|凸起/}
+];
+
+const RULE_RED = [
+  {id:'pain',   re:/剧痛|很痛|特别痛|疼得|痛得|疼的厉害|越来越疼|疼痛加剧|痛到|痛醒/},
+  {id:'pus',    re:/化脓|有脓|脓/},
+  {id:'oozing', re:/渗液|渗出|流水|渗水|一直湿/},
+  {id:'fever',  re:/发热|发烧|低烧|体温/},
+  {id:'blister',re:/水疱|水泡|大水泡/},
+  {id:'eye',    re:/眼周|眼睛|视力|睁不开/},
+  {id:'bleed',  re:/破溃|出血|流血/}
+];
+
+const RULE_TREND = [
+  {id:'worse3', re:/越来越|加重|更严重|严重了|厉害了|恶化|更红|更疼|不退|没好转|没好|严重/},
+  {id:'worse1', re:/有点加重|稍微加重|比昨天明显/},
+  {id:'better', re:/好转|好一点|好些|好多了|退了|减轻|缓解|消了|不红了|不痒了|淡了|舒服多了|恢复得不错/},
+  {id:'stable', re:/差不多|没变化|稳定|还是那样/}
+];
+
+/* ---------- 一句话 → 结构化 ---------- */
+function extract(text){
+  const out = {stage:null, procs:[], actives:[], syms:[], reds:[], trend:null,
+               procNeg:[], activeNeg:[], symNeg:[], redNeg:[]};
+
+  const d = parseDays(text);
+  if(d && d.pre) out.stage = 'pre';
+  else if(d && d.days) out.stage = stageFromDays(d.days);
+
+  // 刷酸歧义：在家自己刷 → 视为在用酸
+  const homeAcid = /在家|自己刷|自己用/.test(text);
+
+  const p = scan(text, RULE_PROC);
+  if(p.pos.includes('nonabl')) p.pos = p.pos.filter(id=> id !== 'abl');   // "非剥脱点阵"优先判为非剥脱
+  p.pos.forEach(id=>{
+    if(id === 'peel' && homeAcid){ out.actives.push('aha'); return; }
+    out.procs.push(id);
+  });
+  p.neg.forEach(id=> out.procNeg.push(id));
+
+  const a = scan(text, RULE_ACTIVE);
+  a.pos.forEach(id=>{
+    if(id === 'aha' && out.procs.includes('peel')) return;   // 已计入项目
+    out.actives.push(id);
+  });
+  a.neg.forEach(id=> out.activeNeg.push(id));
+
+  const s = scan(text, RULE_SYM);
+  out.syms = s.pos;
+  out.symNeg = s.neg;
+
+  const r = scan(text, RULE_RED);
+  out.reds = r.pos;
+  out.redNeg = r.neg;
+
+  for(const rule of RULE_TREND){
+    if(rule.re.test(text)){
+      out.trend = rule.id === 'worse3b' ? 'worse3' : rule.id;
+      break;
+    }
+  }
+  return out;
+}
+
+function uniq(a){ return Array.from(new Set(a)); }
+
+function applyExtract(S, ex){
+  if(ex.stage) S.stage = ex.stage;
+  S.procs   = uniq(S.procs.concat(ex.procs).filter(id=> !ex.procNeg.includes(id)));
+  S.actives = uniq(S.actives.concat(ex.actives).filter(id=> !ex.activeNeg.includes(id)));
+  S.syms    = uniq(S.syms.concat(ex.syms).filter(id=> !ex.symNeg.includes(id)));
+  S.reds    = uniq(S.reds.concat(ex.reds).filter(id=> !ex.redNeg.includes(id)));
+  if(ex.symNeg.length) S.negSym = true;
+  if(ex.trend) S.trend = ex.trend;
+  return S;
+}
+
+/* ---------- 评分分层 ---------- */
+const HARSH = ['retinol','aha','bha','vc','whiten','scrub'];
+
+function assess(S){
+  const st = STAGES.find(s=>s.id === S.stage) || STAGES[3];
+  const tr = TRENDS[S.trend] || TRENDS.stable;
+  const procs   = S.procs.map(id=>({id, ...PROCS[id]})).filter(p=>p.label);
+  const actives = S.actives.map(id=>({id, ...ACTIVES[id]})).filter(a=>a.label);
+  const syms    = S.syms.map(id=>({id, ...SYMS[id]})).filter(s=>s.label);
+
+  const reasons = [];
+  let score = tr.score;
+
+  if(st.day !== null){
+    syms.forEach(s=>{
+      score += s.w;
+      if(!s.exp.includes(st.id)) score += 1.2;
+    });
+    if((st.id === 'd14' || st.id === 'd30') && (S.syms.includes('redness') || S.syms.includes('sting'))) score += 1.5;
+    if((st.id === 'd14' || st.id === 'd30') && S.syms.includes('crust')) score += 2.0;
+  }else{
+    syms.forEach(s=>{ score += s.w*0.9; });
+    const preHarsh = actives.filter(a=>['active','acid','exfoliate'].includes(a.type));
+    score += preHarsh.length * 1.6;
+    if(preHarsh.length >= 2) { score += 1.0; reasons.push('仍在使用多种功效成分，需先走完停药窗口'); }
+  }
+
+  const harsh = actives.filter(a=>['active','acid','exfoliate'].includes(a.type));
+  if(st.id !== 'pre'){
+    if(['d1','d3','d7'].includes(st.id)){
+      score += harsh.length * 2.2;
+      if(harsh.length) reasons.push('术后早期叠加刺激型成分');
+    }else if(st.id === 'd14') score += harsh.length * 1.2;
+    else score += harsh.length * 0.6;
+    if(harsh.length >= 2){ score += 1.0; reasons.push('多种功效成分叠加使用'); }
+    if(procs.some(p=>['injured','laser_abl'].includes(p.type)) && S.actives.includes('scrub') && ['d1','d3','d7'].includes(st.id)){
+      score += 1.5; reasons.push('破皮类项目恢复期仍在使用去角质产品');
+    }
+  }
+
+  if(procs.filter(p=>!['none','care'].includes(p.type)).length >= 2){ score += 1.0; reasons.push('同期叠加多个治疗类项目'); }
+  if(tr.score >= 3 && syms.length >= 3) reasons.push('多项症状同时明显加重');
+
+  let level;
+  if(st.id === 'pre') level = score >= 5.0 ? 'offline' : (score >= 2.8 ? 'barrier' : 'normal');
+  else level = score >= 5.5 ? 'offline' : (score >= 2.5 ? 'barrier' : 'normal');
+
+  return {branch:'normal', level, score, st, tr, procs, actives, syms, reasons, assumed: !!S.stageAssumed};
+}
+
+/* ---------- 文案 ---------- */
+function joinCN(arr){
+  const a = arr.filter(Boolean);
+    if(!a.length) return '';
+  return a.length <= 2 ? a.join('、') : a.slice(0,-1).join('、') + ' 与 ' + a.slice(-1);
+}
+
+function triageText(r){
+  const {level, st, tr, syms, procs, actives, reasons} = r;
+  const symTxt = syms.length ? joinCN(syms.map(s=>s.label)) : '暂无明显症状';
+  const procTxt = procs.length ? joinCN(procs.map(p=>p.label)) : '未记录项目';
+  const actIds = actives.filter(a=>!['none','none2','basic'].includes(a.id));
+  const actTxt = actIds.length ? joinCN(actIds.map(a=>a.label)) : '';
+
+  if(st.id === 'pre'){
+    const v = level === 'offline'
+      ? '现在不建议直接排下一个治疗：屏障还没稳，先做项目容易叠加刺激、拉长恢复期，甚至影响最终效果。建议先线下确认皮肤状态，再决定排期。'
+      : level === 'barrier'
+        ? '这属于"带伤状态"，可以先把项目往后放。按皮肤节奏，通常需要连续 2–4 周没有泛红、刺痛、脱皮，才算具备再次治疗的基础。'
+        : '目前的皮肤状态基本具备进入治疗的条件，可以按计划排；术前准备的重点是把刺激源提前停掉，并把需要告知医生的信息说清楚（见 04）。';
+    return {
+      badge:'b-'+level,
+      badgeText: level === 'offline' ? '先确认状态' : (level === 'barrier' ? '建议先修护' : '可以进入规划'),
+      desc:`术前规划阶段，你提到的是：${symTxt}${actTxt ? `；日常在用${actTxt}` : ''}。${v}`,
+      meta:`判断依据：术前状态 · 现用成分 · 趋势（${tr.label}）`
+    };
+  }
+
+  const verdict = {
+    normal:`综合这个阶段、做过的项目和成分来看，这些表现大体落在该阶段的常见波动里，更偏向正常恢复，不需要额外加产品、加项目去"抢修"。今天真正要做的是减法。`,
+    barrier:`更像是屏障受损叠加了刺激：症状集中在紧绷、干燥、刺痛、泛红这类"屏障信号"上，恢复节奏也比这个阶段应有的水平慢。今天做"减法修护"——先停刺激，再谈恢复。`,
+    offline:`症状的强度或持续时间已经超出这个阶段的常见范围${reasons.length ? `（${reasons.join('；')}）` : ''}，居家护理很难判断到底是正常反应还是需要处理的问题。建议尽快到线下皮肤科或原操作机构复诊确认。`
+  }[level];
+
+  const meta = `判断依据：${st.label} · ${procTxt}${actTxt ? ` · ${actTxt}` : ''} · 趋势${tr.label}`;
+  return {
+    badge:'b-'+level,
+    badgeText: level === 'normal' ? '偏正常波动' : (level === 'barrier' ? '屏障受损，需加强修护' : '建议线下确认'),
+    desc:`你提到的是：${symTxt}，趋势"${tr.label}"。${verdict}`,
+    meta: meta + (r.assumed ? '（未明确天数，按术后一周内保守评估）' : '')
+  };
+}
+
+function stopList(r){
+  const {level, st, syms, actives, procs} = r;
+  const out = [];
+  const harshIds = ['retinol','aha','bha','vc','whiten'];
+  const harshInUse = actives.filter(a=>harshIds.includes(a.id)).map(a=>a.label);
+
+  if(st.id === 'pre'){
+    out.push(`<b>暂停刺激性功效成分</b>：${harshInUse.length ? '正在用的'+joinCN(harshInUse)+'要停' : '维A醇、果酸/水杨酸、高浓度 VC、美白猛药'}，常规建议术前停 3–7 天；排剥脱性激光、微针或刷酸时，常需提前 1–2 周（以机构医嘱为准）。`);
+    out.push(`<b>停掉去角质与清洁面膜</b>：磨砂、洁面仪、撕拉面膜、清洁泥膜，术前 1 周都不做。`);
+    out.push(`<b>不做新的尝试</b>：术前 2 周不换新护肤品、不首次尝试新项目，避免出反应时分不清是哪一环。`);
+    out.push(`<b>避免暴晒与晒黑</b>：术前 2 周严格防晒，晒黑或晒伤后多数光电项目需要顺延。`);
+    out.push(`<b>术前 24–48 小时不饮酒、不熬夜</b>，减少术中出血与术后淤青。`);
+    if(level !== 'normal') out.push(`<b>先处理当前症状再排期</b>：${joinCN(syms.map(s=>s.label)) || '现有不适'}稳定前，不建议进入治疗。`);
+    return out;
+  }
+
+  const early = ['d1','d3','d7'].includes(st.id);
+  const injured = procs.some(p=>['injured','laser_abl'].includes(p.type));
+
+  if(harshInUse.length) out.push(`<b>今天立刻停用：${joinCN(harshInUse)}</b>。恢复期叠这类成分，会把"正常泛红"变成持续刺激，恢复明显拉长。`);
+  else out.push(`<b>今天不加任何功效型产品</b>：酸类、维A醇、高浓度 VC、美白猛药、含酒精香精的爽肤水，这一阶段都不进流程。`);
+
+  out.push(`<b>停掉去角质类</b>：磨砂、洁面仪、清洁面膜、撕拉面膜、棉片擦拭${injured ? '，破皮类项目后尤其要避开' : ''}，停到泛红完全消退。`);
+  out.push(`<b>不叠加、不试错</b>：不同时上两套精华，不为"快点好"加敷面膜、加喷雾，产品越多越难判断是谁引起的反应。`);
+  out.push(`<b>避开高温与摩擦</b>：不热敷、不桑拿、不蒸汽、不做面部按摩；${early ? '一周内' : '恢复期内'}避免剧烈运动后大量出汗不清洁。`);
+  out.push(`<b>不抓、不抠、不撕</b>：结痂和脱皮让它自己掉，抠掉容易留色沉。`);
+  out.push(`<b>减少彩妆与物理刺激</b>：${early ? '术后一周尽量不化底妆，' : ''}卸妆摩擦、口罩久闷都要少${injured ? '；破皮/针眼部位按医嘱避水 24–48 小时' : ''}。`);
+  if(early) out.push(`<b>不要"闷敷"</b>：面膜单次不超过 15–20 分钟，不天天敷，敷完不搓不拍。`);
+  if(level === 'offline') out.push(`<b>不要自行用药</b>：不擅自涂激素药膏、抗生素或"消炎"产品，等面诊后按医嘱处理。`);
+  return out;
+}
+
+function repairList(r){
+  const {level, st, procs} = r;
+  const injured = procs.some(p=>['injured','laser_abl'].includes(p.type));
+  const out = [];
+  out.push(`<b>清洁</b>：每天 1–2 次，温水或氨基酸洁面，指腹轻带 15 秒，不用洁面仪、不用毛巾搓。${injured ? '破皮/针眼部位按医嘱避水 24–48 小时，之后用生理盐水或温和洁面轻带。' : '结痂处不主动搓洗、不泡水。'}`);
+  out.push(`<b>舒缓保湿</b>：洁面后 3 分钟内涂成分简单的保湿（神经酰胺、泛醇 B5、透明质酸、角鲨烷），选乳或霜，避开酒精、香精和成分表很长的产品。`);
+  out.push(`<b>屏障修护</b>：流程压到"清洁—保湿—防晒"三步；医用敷料按医嘱 15–20 分钟、每周 2–3 次，不当日常补水用。室内可加湿，避免空调直吹。`);
+  out.push(`<b>防晒</b>：${['d1','d3'].includes(st.id) ? '术后早期以硬防晒为主——帽子、口罩、遮阳伞，避开 10:00–16:00 直晒。' : '外出用 SPF30+、PA+++ 的温和防晒，每 2–3 小时补一次，回家温和洗净。'}`);
+  out.push(`<b>作息与饮食</b>：保证睡眠，少高糖高油和酒精，不需要额外补剂，也不靠"排毒"类产品。`);
+  if(level === 'barrier') out.push(`<b>观察节奏</b>：以 48–72 小时为一个窗口。修护 2–3 天后泛红、刺痛没减轻或范围在扩大，按 01 切换为线下确认。`);
+  if(level === 'offline') out.push(`<b>就诊前过渡</b>：只用清水或温和洁面 + 基础保湿，不涂功效产品、不做面膜；把用过的项目和成分记下来带给医生。`);
+  return out;
+}
+
+function planCard(r){
+  const {level, st} = r;
+  const steps = [
+    {s:'先修护屏障', d:'连续 2–4 周无泛红、刺痛、脱皮'},
+    {s:'再排下一项目', d:'同类项目间隔 2–4 周（按机构医嘱）'},
+    {s:'术后复拍复盘', d:'48–72h / 第7天 / 第14天'}
+  ];
+  const items = [];
+  items.push(`<b>顺序逻辑：先修屏障，再做治疗。</b>屏障是地基——地基不稳时做光电、刷酸、破皮类项目，刺激都会被放大，恢复期拉长，效果也打折。"修护完成"的标准不是看起来不红，而是连续 2–4 周无泛红、无刺痛、无脱皮，日常护肤耐受正常。`);
+  items.push(`<b>项目间隔边界</b>：同区域光电与刷酸建议间隔 2–4 周，剥脱性激光、微针更长；不要同一天做"刷酸+光电"或"微针+酸"，也别在恢复未完成时叠第二个项目赶进度。`);
+  items.push(`<b>成分禁忌边界</b>：术前通常需停维A醇、果酸/水杨酸、去角质类 3–7 天，剥脱性激光、微针常建议提前 1–2 周；术后到屏障稳定前功效成分不回归，回归时从低浓度、低频率重建耐受。`);
+  items.push(`<b>要提前告知医生</b>：口周或面部疱疹史、瘢痕体质、正在口服异维A酸（需按医嘱停药足够时间）、近期用激素或免疫抑制剂、孕期哺乳期、正在服用影响凝血的药物。`);
+  items.push(`<b>复拍观察时间</b>：${st.id === 'pre' ? '排期前拍一次基线照；项目后 48–72 小时、第 7 天、第 14 天各一次' : '本次之后 48–72 小时、第 7 天、第 14 天各一次'}，固定角度、光源、距离，看趋势而不是单张。`);
+  if(level === 'offline') items.push(`<b>这个节点先别排新项目</b>：等线下复诊明确问题性质、处理稳定后，再重新走"先修护后治疗"。`);
+  return {steps, items};
+}
+
+/* ---------- 对话状态机（纯逻辑） ---------- */
+function decide(S){
+  if(S.reds.length) return {action:'red'};
+  if(S.procs.length || S.actives.length || S.syms.length || S.negSym){
+    if(!S.stage && S.asked < 2) return {action:'ask_stage'};
+    if(!S.stage){ S.stage = 'd7'; S.stageAssumed = true; }
+  }else{
+    return {action:'ask_sym'};
+  }
+  return {action:'result'};
+}
+
+/* =========================================================
+   UI
+   ========================================================= */
+const chatInner = document.getElementById('chatInner');
+const chatBox = document.getElementById('chat');
+const ta = document.getElementById('ta');
+const sugg = document.getElementById('sugg');
+
+const S = {stage:null, procs:[], actives:[], syms:[], reds:[], trend:'stable',
+           negSym:false, asked:0, stageAssumed:false, resultShown:false};
+
+function scrollBottom(){ chatBox.scrollTop = chatBox.scrollHeight; }
+function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+function addMsg(role, html){
+  const row = document.createElement('div');
+  row.className = 'row' + (role === 'me' ? ' me' : '');
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = html;
+  row.appendChild(b);
+  chatInner.appendChild(row);
+  scrollBottom();
+  return b;
+}
+
+async function botSay(html, delay=420){
+  const row = document.createElement('div');
+  row.className = 'row';
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  row.appendChild(b); chatInner.appendChild(row); scrollBottom();
+  await sleep(delay);
+  b.innerHTML = html;
+  scrollBottom();
+  return b;
+}
+
+function setChips(list){
+  sugg.innerHTML = '';
+  (list || []).forEach(txt=>{
+    const btn = document.createElement('button');
+    btn.textContent = txt;
+    btn.addEventListener('click', ()=> sendText(txt));
+    sugg.appendChild(btn);
+  });
+}
+
+const CHIPS = {
+  start:['术后第3天，做的是光子嫩肤','刚做完水光针，今天有点红','术后两周，还是泛红','术前规划，想排光子'],
+  stage:['术后第1天','术后第3天','术后第7天','术后两周','术前规划'],
+  sym:['泛红、有点痒','紧绷脱皮','刺痛明显','有结痂','长了几个小疙瘩'],
+  trend:['比昨天更红了','好一点了','差不多，没变化'],
+  after:['更红了','已经第7天了','红退了','重新开始']
+};
+
+/* 结果卡片 */
+function resultHTML(r){
+  const t = triageText(r);
+  const stops = stopList(r).map(x=>`<li>${x}</li>`).join('');
+  const repairs = repairList(r).map(x=>`<li>${x}</li>`).join('');
+  const plan = planCard(r);
+  const seq = plan.steps.map((s,i)=>
+    `<span class="step">${i+1}. ${s.s}</span>${i < plan.steps.length-1 ? '<span class="arw">→</span>' : ''}`
+  ).join('');
+  const planItems = plan.items.map(x=>`<li>${x}</li>`).join('');
+
+  const tags = [`<span class="tag">${r.st.label}</span>`];
+  if(r.procs.length) tags.push(`<span class="tag">${r.procs.map(p=>p.label).join(' · ')}</span>`);
+  if(r.syms.length) tags.push(`<span class="tag">${r.syms.length} 项表现</span>`);
+
+  return `
+  <div class="res">
+    <div class="res-head"><span class="rt">本次评估</span>${tags.join('')}</div>
+
+    <div class="card">
+      <div class="card-head"><span class="idx">01</span><h3>分诊判断</h3><span class="badge ${t.badge}">${t.badgeText}</span></div>
+      <p class="desc">${t.desc}</p>
+      <div class="sub">${t.meta}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="idx">02</span><h3>今日停用清单</h3></div>
+      <ul>${stops}</ul>
+      <div class="sub">只针对"今天"；症状有变化就跟我说，我重新算。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="idx">03</span><h3>今明两天怎么修护</h3></div>
+      <ul>${repairs}</ul>
+      <div class="sub">产品宁少不多；一次只引入一款新品，观察 48 小时。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="idx">04</span><h3>术前顺序与禁忌说明</h3></div>
+      <div class="seq">${seq}</div>
+      <ul>${planItems}</ul>
+      <div class="sub">各项间隔与停药时间以操作机构医嘱和所用设备参数为准。</div>
+    </div>
+
+    <div class="disclaimer"><b>免责声明：</b>本结果仅供皮肤护理与术后随访参考，不替代线下医生诊断与面诊方案。如症状持续加重或出现新的异常表现，请及时线下就诊。</div>
+  </div>`;
+}
+
+function redHTML(hits){
+  return `
+  <div class="res">
+    <div class="alert">
+      <div class="alert-top">
+        <div class="alert-icon">!</div>
+        <h2>建议立即停止自行护理，前往正规医院皮肤科就诊</h2>
+      </div>
+      <p class="lead">你提到的情况里有需要当面处理的表现。这一类反应不能靠调整护肤品、敷面膜或继续观察解决，越早面诊越能减少后续问题。</p>
+      <div class="a-block">
+        <h4>本次命中的情况</h4>
+        <div class="hit-list">${hits.map(h=>`<span class="hit">${h}</span>`).join('')}</div>
+      </div>
+      <div class="a-block">
+        <h4>现在该做什么</h4>
+        <ul>
+          <li>暂停所有功效型产品和家用仪器，只用清水或温水轻柔清洁，其余不要再加。</li>
+          <li>不要自行涂药膏，不要挤压，不要挑破水疱，不要热敷或冷敷处理。</li>
+          <li>尽快到正规医院皮肤科（或原操作机构）面诊；出现发热、视力受影响、肿胀快速加重请当日就诊。</li>
+          <li>带上：做过的项目与日期、在用的产品清单、症状时间线，必要时带上术前术后照片。</li>
+        </ul>
+      </div>
+      <div class="a-block">
+        <h4>暂时不要做</h4>
+        <ul>
+          <li>不要再叠加任何新项目、新护肤品，也不要同一天跑多家机构"补救"。</li>
+          <li>不要自行使用激素类、抗生素类药膏，也不要服用他人剩下的药物。</li>
+          <li>不要用遮瑕或厚底妆遮盖，避免二次刺激并掩盖病情变化。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer"><b>免责声明：</b>本结果仅供皮肤护理与术后随访参考，不替代线下医生诊断与面诊方案。以上情况请以线下就诊结论为准。</div>
+  </div>`;
+}
+
+/* 一句话概括已识别的信息 */
+function understoodText(){
+  const bits = [];
+  if(S.stage) bits.push(`${(STAGES.find(s=>s.id === S.stage)||{}).label}`);
+  if(S.procs.length) bits.push(joinCN(S.procs.map(id=>PROCS[id].label)));
+  if(S.actives.length) bits.push('在用 ' + joinCN(S.actives.map(id=>ACTIVES[id].label)));
+  if(S.syms.length) bits.push(joinCN(S.syms.map(id=>SYMS[id].label)));
+  if(S.trend && S.trend !== 'stable') bits.push(TRENDS[S.trend].label);
+  return bits.length ? bits.join('，') : '';
+}
+
+/* 主流程 */
+async function handle(text){
+  addMsg('me', text);
+  const ex = extract(text);
+  applyExtract(S, ex);
+
+  // 红线：立刻拦截，不再追问
+  if(S.reds.length){
+    const hits = S.reds.map(id=>REDS[id]);
+    await botSay(`你提到"<span class="em">${hits.join('、')}</span>"，这种情况我不再往下问护理细节了。<br>先把最重要的一句给你：<b>停止自行处理，今天就去正规医院皮肤科面诊</b>。`, 520);
+    const b = addMsg('bot', redHTML(hits));
+    S.resultShown = true;
+    setChips(['重新开始']);
+    return;
+  }
+
+  const d = decide(S);
+
+  if(d.action === 'ask_sym'){
+    S.asked++;
+    await botSay('先问一句就够了：现在皮肤具体是什么表现？比如泛红、发烫、紧绷干燥、脱皮、痒、刺痛、肿胀、结痂，或者长了小疙瘩。', 460);
+    setChips(CHIPS.sym);
+    return;
+  }
+
+  if(d.action === 'ask_stage'){
+    S.asked++;
+    const got = understoodText();
+    await botSay(`${got ? '我记下：' + got + '。' : ''}还差一个时间点——现在大概在术后第几天？如果还没做、正在计划，就告诉我"术前规划"。`, 460);
+    setChips(CHIPS.stage);
+    return;
+  }
+
+  // 出结果
+  const r = assess(S);
+  const pre = understoodText();
+  await botSay(`好，我按这个来判断：<span class="em">${pre}</span>。${S.trend === 'stable' ? '趋势按"基本稳定"处理，如果其实在加重，补一句我再调。' : ''}`, 480);
+  addMsg('bot', resultHTML(r));
+  S.resultShown = true;
+
+  await botSay('这两天有变化就随时跟我说一句，比如"今天更红了"或"已经第 7 天了"，我按新的情况重新评估。', 420);
+  setChips(CHIPS.after);
+}
+
+/* 发送 */
+let busy = false;
+async function sendText(text){
+  if(busy) return;
+  const t = (text || '').trim();
+  if(!t) return;
+  busy = true;
+  ta.value = '';
+  ta.style.height = 'auto';
+  if(/重新开始|重新问|重来|重置/.test(t)){
+    Object.assign(S, {stage:null, procs:[], actives:[], syms:[], reds:[], trend:'stable',
+                      negSym:false, asked:0, stageAssumed:false, resultShown:false});
+    addMsg('me', t);
+    await botSay('好，重新开始。还是那句话：用一句话说清楚就行，比如"做完光子第三天，脸红有点痒"。', 360);
+    setChips(CHIPS.start);
+    busy = false;
+    return;
+  }
+  setChips([]);
+  try{ await handle(t); }catch(e){ await botSay('我这边出了点问题，麻烦再说一次。', 200); }
+  busy = false;
+  ta.focus();
+}
+
+document.getElementById('send').addEventListener('click', ()=> sendText(ta.value));
+ta.addEventListener('keydown', e=>{
+  if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){
+    e.preventDefault();
+    sendText(ta.value);
+  }
+});
+ta.addEventListener('input', ()=>{
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
+});
+
+/* 开场 */
+(async function init(){
+  setChips(CHIPS.start);
+  await botSay('我是肤序诊，帮你判断皮肤术后这几天的反应到底正不正常，以及今天该停什么、该做什么。<br><br>用一句话说清楚就行，比如：<span class="em">做完光子第三天，脸红有点痒，今天更红了</span>。还没做、正在计划项目的，就说"术前规划"。<br><br>如果出现剧痛、化脓、渗液、发热、水疱、眼周红肿影响视力、破溃出血，直接告诉我，我会先给就医建议。', 300);
+})();
+</script>
+</body>
+</html>
